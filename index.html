@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XSI-Ai paid Apify runner: run the 22 paid XSI-Ai Apify Actors with your own Apify token</title>
+<meta name="description" content="Browser runner for the 22 paid XSI-Ai Apify Actors. Paste your own Apify token, pick an Actor, run it. You pay on Apify. No Base USDC wallet is required. Public site: https://xsi-ai.com.">
+<link rel="canonical" href="https://xsi-hq.github.io/paid-apify-runner/">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:960px;margin:0 auto;padding:16px;line-height:1.45;color:#111}
+h1{font-size:1.6rem;margin:.2em 0}
+.note{background:#f3f6fb;border:1px solid #d6e0ef;border-radius:8px;padding:10px 14px}
+label{display:block;font-weight:600;margin-top:12px}
+input,select,textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid #bbb;border-radius:6px}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;min-height:180px}
+button{font:inherit;padding:10px 18px;border-radius:6px;border:0;background:#0b5fff;color:#fff;cursor:pointer;margin-top:12px}
+button[disabled]{background:#999}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;max-height:520px;white-space:pre-wrap;word-break:break-word}
+.small{font-size:.9rem;color:#444}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>div{flex:1 1 200px}
+</style>
+</head>
+<body>
+<h1>XSI-Ai paid Apify runner</h1>
+<p>Run any of the <strong>22 paid XSI-Ai Apify Actors</strong> directly from this page. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required.</p>
+<div class="note">
+<ul>
+<li>Your Apify token is sent only to <code>https://api.apify.com</code> in the <code>Authorization</code> header. It is never stored and never sent anywhere else.</li>
+<li>Each run is capped by <em>Max charge (USD)</em> through Apify <code>maxTotalChargeUsd</code>. The run is billed by Apify to your own Apify account.</li>
+<li>No Apify account yet? Create one at <a href="https://console.apify.com/sign-up">console.apify.com</a>, then copy your API token from Settings &rarr; API &amp; Integrations.</li>
+<li>Apify profile: <a href="https://apify.com/xsi">https://apify.com/xsi</a> &middot; Public site: <a href="https://xsi-ai.com">https://xsi-ai.com</a> &middot; Catalog: <a href="https://xsi-hq.github.io/paid-apify-catalog/">paid Apify catalog</a></li>
+</ul>
+</div>
+
+<label for="actor">Actor</label>
+<select id="actor"></select>
+<p class="small" id="actorlink"></p>
+
+<label for="token">Your Apify token</label>
+<input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="apify_api_...">
+
+<div class="row">
+<div><label for="cap">Max charge (USD)</label><input id="cap" type="number" min="0.01" step="0.01" value="1"></div>
+<div><label for="timeout">Timeout (seconds)</label><input id="timeout" type="number" min="10" max="300" step="10" value="300"></div>
+</div>
+
+<label for="input">Input (JSON, prefilled with a working example)</label>
+<textarea id="input" spellcheck="false"></textarea>
+
+<button id="run">Run on Apify</button>
+<p id="status" class="small"></p>
+<pre id="out" hidden></pre>
+
+<h2>All 22 Actors</h2>
+<ol id="list"></ol>
+
+<h2>For AI agents and scripts</h2>
+<p>Each Actor is callable with the buyer's own Apify token:</p>
+<pre>curl -X POST "https://api.apify.com/v2/acts/xsi~pdf-to-markdown/run-sync-get-dataset-items?maxTotalChargeUsd=1&amp;timeout=300" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  --data '{"urls":["https://arxiv.org/pdf/1706.03762"],"ocr":"auto"}'</pre>
+<p>Machine-readable list with example inputs: <a href="actors.json">actors.json</a>. Notebook version: <a href="https://colab.research.google.com/github/xsi-hq/paid-apify-runner/blob/main/paid-apify-runner.ipynb">open in Google Colab</a>. Code examples: <a href="https://github.com/xsi-hq/paid-apify-examples">paid-apify-examples</a>.</p>
+<p class="small">XSI-Ai &middot; <a href="https://xsi-ai.com">https://xsi-ai.com</a></p>
+
+<script id="actors-data" type="application/json">[
+ {
+  "slug": "pdf-to-markdown",
+  "title": "PDF to Markdown for AI & RAG: Tables, OCR, Chunks",
+  "apify_url": "https://apify.com/xsi/pdf-to-markdown",
+  "input": {
+   "urls": [
+    "https://arxiv.org/pdf/1706.03762"
+   ],
+   "ocr": "auto"
+  }
+ },
+ {
+  "slug": "sitemap-url-extractor",
+  "title": "Sitemap URL Extractor: All URLs, Lastmod & Status",
+  "apify_url": "https://apify.com/xsi/sitemap-url-extractor",
+  "input": {
+   "urls": [
+    "docs.apify.com"
+   ],
+   "maxUrlsPerSite": 5000
+  }
+ },
+ {
+  "slug": "ats-jobs-api",
+  "title": "Career Site Jobs API: Company Job Postings Feed",
+  "apify_url": "https://apify.com/xsi/ats-jobs-api",
+  "input": {
+   "companies": [
+    "greenhouse:anthropic"
+   ],
+   "keywords": [
+    "engineer"
+   ],
+   "maxJobsPerCompany": 10
+  }
+ },
+ {
+  "slug": "tech-stack-detector",
+  "title": "Tech Stack Detector: BuiltWith & Wappalyzer Alternative",
+  "apify_url": "https://apify.com/xsi/tech-stack-detector",
+  "input": {
+   "urls": [
+    "wordpress.org"
+   ],
+   "checkDns": true,
+   "minConfidence": 50
+  }
+ },
+ {
+  "slug": "domain-rdap-checker",
+  "title": "Domain Availability Checker: RDAP Lookup & Expiry",
+  "apify_url": "https://apify.com/xsi/domain-rdap-checker",
+  "input": {
+   "domains": [
+    "example.com"
+   ],
+   "checkDns": true
+  }
+ },
+ {
+  "slug": "website-brand-kit",
+  "title": "Website Brand Kit: Logo, Colors, Fonts & Socials",
+  "apify_url": "https://apify.com/xsi/website-brand-kit",
+  "input": {
+   "urls": [
+    "stripe.com"
+   ]
+  }
+ },
+ {
+  "slug": "saas-pricing-page-extractor",
+  "title": "SaaS Pricing Page Extractor: Plans, Prices & Limits to JSON",
+  "apify_url": "https://apify.com/xsi/saas-pricing-page-extractor",
+  "input": {
+   "urls": [
+    "https://www.getharvest.com/pricing"
+   ],
+   "discover": true
+  }
+ },
+ {
+  "slug": "official-company-registries",
+  "title": "Official Company Registries: France SIRENE + GLEIF LEI",
+  "apify_url": "https://apify.com/xsi/official-company-registries",
+  "input": {
+   "queries": [
+    "130025265"
+   ]
+  }
+ },
+ {
+  "slug": "agent-readiness-audit",
+  "title": "AI Agent & AI Search Readiness Audit: llms.txt, Schema",
+  "apify_url": "https://apify.com/xsi/agent-readiness-audit",
+  "input": {
+   "urls": [
+    "llmstxt.org"
+   ]
+  }
+ },
+ {
+  "slug": "web-bot-auth-identity-monitor",
+  "title": "Web Bot Auth Monitor: JWKS, Agent Card, Key Health",
+  "apify_url": "https://apify.com/xsi/web-bot-auth-identity-monitor",
+  "input": {
+   "domains": [
+    "cloudflare.com"
+   ]
+  }
+ },
+ {
+  "slug": "mcp-remote-conformance-interop-qa",
+  "title": "MCP Conformance & Interop QA: Auth, Staging vs Prod",
+  "apify_url": "https://apify.com/xsi/mcp-remote-conformance-interop-qa",
+  "input": {
+   "urls": [
+    "https://mcp.deepwiki.com/mcp"
+   ]
+  }
+ },
+ {
+  "slug": "erc8004-agent-registration-validator",
+  "title": "ERC-8004 Agent Registration Validator",
+  "apify_url": "https://apify.com/xsi/erc8004-agent-registration-validator",
+  "input": {
+   "domains": [
+    "onchainagentintel.io"
+   ]
+  }
+ },
+ {
+  "slug": "agents-md-validator",
+  "title": "AGENTS.md Validator: Coding-Agent Instructions QA",
+  "apify_url": "https://apify.com/xsi/agents-md-validator",
+  "input": {
+   "urls": [
+    "https://raw.githubusercontent.com/vercel/next.js/canary/AGENTS.md"
+   ]
+  }
+ },
+ {
+  "slug": "agent-skills-discovery",
+  "title": "Agent Skills Discovery: SKILL.md Index Finder",
+  "apify_url": "https://apify.com/xsi/agent-skills-discovery",
+  "input": {
+   "domains": [
+    "modelcontextprotocol.io"
+   ]
+  }
+ },
+ {
+  "slug": "mcp-server-card-validator",
+  "title": "MCP Server Card Validator: .well-known/mcp.json QA",
+  "apify_url": "https://apify.com/xsi/mcp-server-card-validator",
+  "input": {
+   "domains": [
+    "supabase.com"
+   ]
+  }
+ },
+ {
+  "slug": "oauth-protected-resource-validator",
+  "title": "OAuth Protected Resource Validator for MCP (RFC 9728)",
+  "apify_url": "https://apify.com/xsi/oauth-protected-resource-validator",
+  "input": {
+   "domains": [
+    "api.supabase.com"
+   ]
+  }
+ },
+ {
+  "slug": "c2pa-ai-disclosure-validator",
+  "title": "C2PA & AI Disclosure Validator: Credentials, IPTC, Diff",
+  "apify_url": "https://apify.com/xsi/c2pa-ai-disclosure-validator",
+  "input": {
+   "urls": [
+    "https://example.com"
+   ]
+  }
+ },
+ {
+  "slug": "x402-payment-requirements-verifier",
+  "title": "x402 Payment Verifier: 402, Bazaar, Expected vs Observed",
+  "apify_url": "https://apify.com/xsi/x402-payment-requirements-verifier",
+  "input": {
+   "urls": [
+    "https://api.xsi-ai.com/v1/domain-rdap"
+   ],
+   "method": "GET"
+  }
+ },
+ {
+  "slug": "agent-tool-schema-linter",
+  "title": "Agent Tool Schema Linter: Strict, MCP, Anthropic, Gemini",
+  "apify_url": "https://apify.com/xsi/agent-tool-schema-linter",
+  "input": {
+   "tools": [
+    {
+     "name": "search_docs",
+     "description": "Search public documentation by query.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "Search query"
+       }
+      },
+      "required": [
+       "query"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "mcp-tool-change-monitor",
+  "title": "MCP Tool Change & Agent Skills Security Monitor",
+  "apify_url": "https://apify.com/xsi/mcp-tool-change-monitor",
+  "input": {
+   "mode": "skills",
+   "skillUrls": [
+    "https://github.com/anthropics/skills/tree/main/skills/pdf"
+   ]
+  }
+ },
+ {
+  "slug": "openapi-spec-finder-diff",
+  "title": "OpenAPI Spec Finder & Breaking-Change Diff + Agent Tools",
+  "apify_url": "https://apify.com/xsi/openapi-spec-finder-diff",
+  "input": {
+   "mode": "compare",
+   "baseSpec": "https://raw.githubusercontent.com/swagger-api/swagger-petstore/swagger-petstore-v3-1.0.3/src/main/resources/openapi.yaml",
+   "headSpec": "https://raw.githubusercontent.com/swagger-api/swagger-petstore/swagger-petstore-v3-1.0.29/src/main/resources/openapi.yaml",
+   "strict": true
+  }
+ },
+ {
+  "slug": "federal-register-ecfr-for-agents",
+  "title": "Federal Register and eCFR for AI Agents",
+  "apify_url": "https://apify.com/xsi/federal-register-ecfr-for-agents",
+  "input": {
+   "action": "search_federal_register",
+   "query": "truth in lending",
+   "documentTypes": [
+    "RULE"
+   ],
+   "publicationDateGte": "2026-01-01",
+   "maxRecords": 1,
+   "includeMarkdown": true,
+   "includeFullText": false
+  }
+ }
+]</script>
+<script>
+const actors = JSON.parse(document.getElementById('actors-data').textContent);
+const sel = document.getElementById('actor');
+const inp = document.getElementById('input');
+const link = document.getElementById('actorlink');
+const list = document.getElementById('list');
+for (const a of actors) {
+  const o = document.createElement('option'); o.value = a.slug; o.textContent = a.slug + ' — ' + a.title; sel.appendChild(o);
+  const li = document.createElement('li'); const al = document.createElement('a'); al.href = a.apify_url; al.textContent = a.slug; li.appendChild(al); li.appendChild(document.createTextNode(' — ' + a.title)); list.appendChild(li);
+}
+function loadActor(){
+  const a = actors.find(x => x.slug === sel.value);
+  inp.value = JSON.stringify(a.input, null, 2);
+  link.innerHTML = '';
+  const l = document.createElement('a'); l.href = a.apify_url; l.textContent = a.apify_url; link.appendChild(document.createTextNode('Actor page and pricing: ')); link.appendChild(l);
+}
+sel.addEventListener('change', loadActor);
+const q = new URLSearchParams(location.search).get('actor');
+if (q && actors.some(a => a.slug === q)) sel.value = q;
+loadActor();
+
+document.getElementById('run').addEventListener('click', async () => {
+  const btn = document.getElementById('run'), st = document.getElementById('status'), out = document.getElementById('out');
+  const token = document.getElementById('token').value.trim();
+  out.hidden = true;
+  if (!token) { st.textContent = 'Paste your own Apify token first. Nothing was sent.'; return; }
+  let body;
+  try { body = JSON.parse(inp.value); } catch (e) { st.textContent = 'Input is not valid JSON: ' + e.message; return; }
+  const cap = Math.max(0.01, Number(document.getElementById('cap').value) || 1);
+  const timeout = Math.min(300, Math.max(10, Number(document.getElementById('timeout').value) || 300));
+  const url = 'https://api.apify.com/v2/acts/xsi~' + encodeURIComponent(sel.value) + '/run-sync-get-dataset-items?maxTotalChargeUsd=' + cap + '&timeout=' + timeout;
+  btn.disabled = true; st.textContent = 'Running ' + sel.value + ' on Apify…';
+  try {
+    const r = await fetch(url, {method:'POST', headers:{'Authorization':'Bearer ' + token, 'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    const text = await r.text();
+    let pretty = text; try { pretty = JSON.stringify(JSON.parse(text), null, 2); } catch (e) {}
+    st.textContent = 'HTTP ' + r.status + (r.ok ? ' — done. Billed by Apify to your account.' : ' — see the response below.');
+    out.textContent = pretty; out.hidden = false;
+  } catch (e) {
+    st.textContent = 'Request failed: ' + e.message;
+  } finally { btn.disabled = false; }
+});
+</script>
+</body>
+</html>

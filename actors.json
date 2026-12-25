@@ -1,0 +1,257 @@
+[
+ {
+  "slug": "pdf-to-markdown",
+  "title": "PDF to Markdown for AI & RAG: Tables, OCR, Chunks",
+  "apify_url": "https://apify.com/xsi/pdf-to-markdown",
+  "input": {
+   "urls": [
+    "https://arxiv.org/pdf/1706.03762"
+   ],
+   "ocr": "auto"
+  }
+ },
+ {
+  "slug": "sitemap-url-extractor",
+  "title": "Sitemap URL Extractor: All URLs, Lastmod & Status",
+  "apify_url": "https://apify.com/xsi/sitemap-url-extractor",
+  "input": {
+   "urls": [
+    "docs.apify.com"
+   ],
+   "maxUrlsPerSite": 5000
+  }
+ },
+ {
+  "slug": "ats-jobs-api",
+  "title": "Career Site Jobs API: Company Job Postings Feed",
+  "apify_url": "https://apify.com/xsi/ats-jobs-api",
+  "input": {
+   "companies": [
+    "greenhouse:anthropic"
+   ],
+   "keywords": [
+    "engineer"
+   ],
+   "maxJobsPerCompany": 10
+  }
+ },
+ {
+  "slug": "tech-stack-detector",
+  "title": "Tech Stack Detector: BuiltWith & Wappalyzer Alternative",
+  "apify_url": "https://apify.com/xsi/tech-stack-detector",
+  "input": {
+   "urls": [
+    "wordpress.org"
+   ],
+   "checkDns": true,
+   "minConfidence": 50
+  }
+ },
+ {
+  "slug": "domain-rdap-checker",
+  "title": "Domain Availability Checker: RDAP Lookup & Expiry",
+  "apify_url": "https://apify.com/xsi/domain-rdap-checker",
+  "input": {
+   "domains": [
+    "example.com"
+   ],
+   "checkDns": true
+  }
+ },
+ {
+  "slug": "website-brand-kit",
+  "title": "Website Brand Kit: Logo, Colors, Fonts & Socials",
+  "apify_url": "https://apify.com/xsi/website-brand-kit",
+  "input": {
+   "urls": [
+    "stripe.com"
+   ]
+  }
+ },
+ {
+  "slug": "saas-pricing-page-extractor",
+  "title": "SaaS Pricing Page Extractor: Plans, Prices & Limits to JSON",
+  "apify_url": "https://apify.com/xsi/saas-pricing-page-extractor",
+  "input": {
+   "urls": [
+    "https://www.getharvest.com/pricing"
+   ],
+   "discover": true
+  }
+ },
+ {
+  "slug": "official-company-registries",
+  "title": "Official Company Registries: France SIRENE + GLEIF LEI",
+  "apify_url": "https://apify.com/xsi/official-company-registries",
+  "input": {
+   "queries": [
+    "130025265"
+   ]
+  }
+ },
+ {
+  "slug": "agent-readiness-audit",
+  "title": "AI Agent & AI Search Readiness Audit: llms.txt, Schema",
+  "apify_url": "https://apify.com/xsi/agent-readiness-audit",
+  "input": {
+   "urls": [
+    "llmstxt.org"
+   ]
+  }
+ },
+ {
+  "slug": "web-bot-auth-identity-monitor",
+  "title": "Web Bot Auth Monitor: JWKS, Agent Card, Key Health",
+  "apify_url": "https://apify.com/xsi/web-bot-auth-identity-monitor",
+  "input": {
+   "domains": [
+    "cloudflare.com"
+   ]
+  }
+ },
+ {
+  "slug": "mcp-remote-conformance-interop-qa",
+  "title": "MCP Conformance & Interop QA: Auth, Staging vs Prod",
+  "apify_url": "https://apify.com/xsi/mcp-remote-conformance-interop-qa",
+  "input": {
+   "urls": [
+    "https://mcp.deepwiki.com/mcp"
+   ]
+  }
+ },
+ {
+  "slug": "erc8004-agent-registration-validator",
+  "title": "ERC-8004 Agent Registration Validator",
+  "apify_url": "https://apify.com/xsi/erc8004-agent-registration-validator",
+  "input": {
+   "domains": [
+    "onchainagentintel.io"
+   ]
+  }
+ },
+ {
+  "slug": "agents-md-validator",
+  "title": "AGENTS.md Validator: Coding-Agent Instructions QA",
+  "apify_url": "https://apify.com/xsi/agents-md-validator",
+  "input": {
+   "urls": [
+    "https://raw.githubusercontent.com/vercel/next.js/canary/AGENTS.md"
+   ]
+  }
+ },
+ {
+  "slug": "agent-skills-discovery",
+  "title": "Agent Skills Discovery: SKILL.md Index Finder",
+  "apify_url": "https://apify.com/xsi/agent-skills-discovery",
+  "input": {
+   "domains": [
+    "modelcontextprotocol.io"
+   ]
+  }
+ },
+ {
+  "slug": "mcp-server-card-validator",
+  "title": "MCP Server Card Validator: .well-known/mcp.json QA",
+  "apify_url": "https://apify.com/xsi/mcp-server-card-validator",
+  "input": {
+   "domains": [
+    "supabase.com"
+   ]
+  }
+ },
+ {
+  "slug": "oauth-protected-resource-validator",
+  "title": "OAuth Protected Resource Validator for MCP (RFC 9728)",
+  "apify_url": "https://apify.com/xsi/oauth-protected-resource-validator",
+  "input": {
+   "domains": [
+    "api.supabase.com"
+   ]
+  }
+ },
+ {
+  "slug": "c2pa-ai-disclosure-validator",
+  "title": "C2PA & AI Disclosure Validator: Credentials, IPTC, Diff",
+  "apify_url": "https://apify.com/xsi/c2pa-ai-disclosure-validator",
+  "input": {
+   "urls": [
+    "https://example.com"
+   ]
+  }
+ },
+ {
+  "slug": "x402-payment-requirements-verifier",
+  "title": "x402 Payment Verifier: 402, Bazaar, Expected vs Observed",
+  "apify_url": "https://apify.com/xsi/x402-payment-requirements-verifier",
+  "input": {
+   "urls": [
+    "https://api.xsi-ai.com/v1/domain-rdap"
+   ],
+   "method": "GET"
+  }
+ },
+ {
+  "slug": "agent-tool-schema-linter",
+  "title": "Agent Tool Schema Linter: Strict, MCP, Anthropic, Gemini",
+  "apify_url": "https://apify.com/xsi/agent-tool-schema-linter",
+  "input": {
+   "tools": [
+    {
+     "name": "search_docs",
+     "description": "Search public documentation by query.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "Search query"
+       }
+      },
+      "required": [
+       "query"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "slug": "mcp-tool-change-monitor",
+  "title": "MCP Tool Change & Agent Skills Security Monitor",
+  "apify_url": "https://apify.com/xsi/mcp-tool-change-monitor",
+  "input": {
+   "mode": "skills",
+   "skillUrls": [
+    "https://github.com/anthropics/skills/tree/main/skills/pdf"
+   ]
+  }
+ },
+ {
+  "slug": "openapi-spec-finder-diff",
+  "title": "OpenAPI Spec Finder & Breaking-Change Diff + Agent Tools",
+  "apify_url": "https://apify.com/xsi/openapi-spec-finder-diff",
+  "input": {
+   "mode": "compare",
+   "baseSpec": "https://raw.githubusercontent.com/swagger-api/swagger-petstore/swagger-petstore-v3-1.0.3/src/main/resources/openapi.yaml",
+   "headSpec": "https://raw.githubusercontent.com/swagger-api/swagger-petstore/swagger-petstore-v3-1.0.29/src/main/resources/openapi.yaml",
+   "strict": true
+  }
+ },
+ {
+  "slug": "federal-register-ecfr-for-agents",
+  "title": "Federal Register and eCFR for AI Agents",
+  "apify_url": "https://apify.com/xsi/federal-register-ecfr-for-agents",
+  "input": {
+   "action": "search_federal_register",
+   "query": "truth in lending",
+   "documentTypes": [
+    "RULE"
+   ],
+   "publicationDateGte": "2026-01-01",
+   "maxRecords": 1,
+   "includeMarkdown": true,
+   "includeFullText": false
+  }
+ }
+]

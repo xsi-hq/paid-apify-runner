@@ -1,0 +1,9 @@
+# XSI-Ai paid Apify runner
+
+> Browser and notebook runner for the 22 paid XSI-Ai Apify Actors. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. Public site: https://xsi-ai.com
+
+- Browser runner: https://xsi-hq.github.io/paid-apify-runner/
+- Colab notebook: https://colab.research.google.com/github/xsi-hq/paid-apify-runner/blob/main/paid-apify-runner.ipynb
+- actors.json: https://xsi-hq.github.io/paid-apify-runner/actors.json
+- Apify profile: https://apify.com/xsi
+- Public site: https://xsi-ai.com
